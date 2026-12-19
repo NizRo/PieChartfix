@@ -10,6 +10,6 @@ public final class PieChartLockClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("Pie Chart Lock loaded. Profiler navigation is locked at tick.blockEntities and tick.entities.");
+        LOGGER.info("Pie Chart Lock loaded. Number keys 1-5 are disabled inside tick.entities and tick.blockEntities.");
     }
 }
