@@ -27,7 +27,7 @@ public abstract class KeyboardMixin {
     private void piechartlock$blockNumberKeysInLockedBranches(
             long window, int action, KeyInput input, CallbackInfo ci
     ) {
-        if (action == GLFW.GLFW_RELEASE || !this.client.options.debugProfilerEnabled) {
+        if (action == GLFW.GLFW_RELEASE) {
             return;
         }
 
