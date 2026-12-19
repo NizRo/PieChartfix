@@ -14,12 +14,12 @@ public abstract class PieChartMixin {
     private String currentPath;
 
     /**
-     * Minecraft passes non-negative indices for number keys 1-9. The 0 key uses
-     * a negative index to navigate to the parent, so preserve that behavior.
+     * Final guard inside the chart itself. Positive indexes select entries;
+     * the negative index used by vanilla for "go to parent" is left untouched.
      */
     @Inject(method = "select", at = @At("HEAD"), cancellable = true)
-    private void piechartlock$stopDeeperNavigation(int index, CallbackInfo ci) {
-        if (index >= 0 && ProfilerPathRules.isLockedNode(this.currentPath)) {
+    private void piechartlock$blockLockedBranches(int index, CallbackInfo ci) {
+        if (index >= 0 && ProfilerPathRules.isLockedSubtree(this.currentPath)) {
             ci.cancel();
         }
     }
