@@ -13,12 +13,13 @@ public abstract class PieChartMixin {
     @Shadow
     private String currentPath;
 
-    /**
-     * Final guard inside the chart itself. Positive indexes select entries;
-     * the negative index used by vanilla for "go to parent" is left untouched.
-     */
     @Inject(method = "select", at = @At("HEAD"), cancellable = true)
     private void piechartlock$blockLockedBranches(int index, CallbackInfo ci) {
+        System.out.println(
+            "[PieChartLock DEBUG] index=" + index
+            + " | currentPath=" + this.currentPath
+        );
+
         if (index >= 0 && ProfilerPathRules.isLockedSubtree(this.currentPath)) {
             ci.cancel();
         }
