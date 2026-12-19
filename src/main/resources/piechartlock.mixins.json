@@ -4,7 +4,9 @@
   "compatibilityLevel": "JAVA_21",
   "refmap": "piechartlock.refmap.json",
   "client": [
-    "PieChartMixin"
+    "PieChartMixin",
+    "PieChartAccessor",
+    "KeyboardMixin"
   ],
   "injectors": {
     "defaultRequire": 1
