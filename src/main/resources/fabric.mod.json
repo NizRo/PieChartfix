@@ -1,24 +1,28 @@
 {
   "schemaVersion": 1,
   "id": "piechartlock",
-  "version": "${version}",
-  "name": "Pie Chart Lock",
-  "description": "Stops F3 profiler pie chart navigation inside tick.blockEntities and tick.entities.",
+  "version": "1.0.4",
+  "name": "PieChartLock",
+  "description": "Prevents selecting specific profiler pie chart categories.",
+  "authors": [
+    "NizRo"
+  ],
+  "contact": {
+    "sources": "https://github.com/NizRo/PieChartfix"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
   "environment": "client",
   "entrypoints": {
-    "client": [
-      "dev.piechartlock.PieChartLockClient"
-    ]
+    "client": []
   },
   "mixins": [
     "piechartlock.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.18.1",
-    "minecraft": "~1.21.11",
-    "java": ">=21"
-  },
-  "suggests": {
-    "modmenu": "*"
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
   }
 }
