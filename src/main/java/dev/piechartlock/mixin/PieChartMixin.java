@@ -15,11 +15,8 @@ public abstract class PieChartMixin {
 
     @Inject(method = "select", at = @At("HEAD"), cancellable = true)
     private void piechartlock$blockLockedBranches(int index, CallbackInfo ci) {
-        if (index > 0 && (
-            this.currentPath.endsWith("tick/entities")
-            || this.currentPath.endsWith("tick/blockEntities")
-        )) {
-            ci.cancel();
-        }
+        if (index > 0 && ProfilerPathRules.isLockedSubtree(this.currentPath)) {
+    ci.cancel();
+}
     }
 }
