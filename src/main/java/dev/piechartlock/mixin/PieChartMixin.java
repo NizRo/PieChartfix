@@ -1,5 +1,6 @@
 package dev.piechartlock.mixin;
 
+import dev.piechartlock.ProfilerPathRules;
 import net.minecraft.client.gui.hud.debug.chart.PieChart;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -13,10 +14,19 @@ public abstract class PieChartMixin {
     @Shadow
     private String currentPath;
 
-    @Inject(method = "select", at = @At("HEAD"), cancellable = true)
-    private void piechartlock$blockLockedBranches(int index, CallbackInfo ci) {
+    @Inject(
+        method = "select",
+        at = @At("HEAD"),
+        cancellable = true
+    )
+    private void piechartlock$blockLockedBranches(
+            int index,
+            CallbackInfo ci
+    ) {
+        // 0 is reserved for returning to the parent category.
+        // Only block positive indexes in the protected branches.
         if (index > 0 && ProfilerPathRules.isLockedSubtree(this.currentPath)) {
-    ci.cancel();
-}
+            ci.cancel();
+        }
     }
 }
