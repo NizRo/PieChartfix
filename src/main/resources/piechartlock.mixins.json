@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "dev.piechartlock.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "piechartlock.refmap.json",
+  "client": [
+    "PieChartMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "piechartlock",
+  "version": "${version}",
+  "name": "Pie Chart Lock",
+  "description": "Stops F3 profiler pie chart navigation inside tick.blockEntities and tick.entities.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.piechartlock.PieChartLockClient"
+    ]
+  },
+  "mixins": [
+    "piechartlock.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
