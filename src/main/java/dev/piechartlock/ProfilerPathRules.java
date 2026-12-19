@@ -24,9 +24,9 @@ public final class ProfilerPathRules {
             normalized = normalized.replace("//", "/");
         }
 
-        return normalized.equals("root/tick/blockentities")
+        return normalized.endsWith("/tick/blockentities")
                 || normalized.equals("tick/blockentities")
-                || normalized.equals("root/tick/entities")
+                || normalized.endsWith("/tick/entities")
                 || normalized.equals("tick/entities");
     }
 }
