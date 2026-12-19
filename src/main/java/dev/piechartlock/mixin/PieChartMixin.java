@@ -14,12 +14,12 @@ public abstract class PieChartMixin {
     private String currentPath;
 
     /**
-     * Pie Chart key 0 returns to the parent node. All other numeric selections
-     * are cancelled only while the current node is one of the two target nodes.
+     * Minecraft passes non-negative indices for number keys 1-9. The 0 key uses
+     * a negative index to navigate to the parent, so preserve that behavior.
      */
     @Inject(method = "select", at = @At("HEAD"), cancellable = true)
     private void piechartlock$stopDeeperNavigation(int index, CallbackInfo ci) {
-        if (index != 0 && ProfilerPathRules.isLockedNode(this.currentPath)) {
+        if (index >= 0 && ProfilerPathRules.isLockedNode(this.currentPath)) {
             ci.cancel();
         }
     }
