@@ -20,8 +20,8 @@ public abstract class PieChartMixin {
             + " | currentPath=" + this.currentPath
         );
 
-        if (index >= 0 && ProfilerPathRules.isLockedSubtree(this.currentPath)) {
-            ci.cancel();
-        }
+        if (index > 0 && ProfilerPathRules.isLockedSubtree(this.currentPath)) {
+    ci.cancel();
+}
     }
 }
